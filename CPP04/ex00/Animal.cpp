@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 19:04:24 by syee              #+#    #+#             */
-/*   Updated: 2026/11/06 19:47:27 by syee             ###   ########.fr       */
+/*   Updated: 2026/11/18 23:24:33 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,14 +27,19 @@ Animal& Animal::operator=(Animal& other)
 	{
 		this->type = other.type;
 	}
-	return;
+	return (*this);
 }
 Animal::Animal(const Animal& other)
 {
 	this->type = other.type;	
 }
 	
-void Animal::makeSound()
+void Animal::makeSound() const
 {
 	std::cout << "I'm an animal" << std::endl;
+}
+
+std::string Animal::getType() const
+{
+	return (this->type);
 }

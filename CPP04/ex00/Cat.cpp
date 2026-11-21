@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 17:05:02 by syee              #+#    #+#             */
-/*   Updated: 2026/11/06 19:44:53 by syee             ###   ########.fr       */
+/*   Updated: 2026/11/18 23:24:58 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ Cat& Cat::operator=(Cat& other)
 	{
 		this->type = other.type;
 	}
-	return;
+	return (*this);
 }
 
 Cat::Cat(const Cat& other)
@@ -37,7 +37,7 @@ Cat::Cat(const Cat& other)
 	this->type = other.type;
 }
 
-void Cat::makeSound()
+void Cat::makeSound() const
 {
 	std::cout << "Meow mew mew" << std::endl;
 }

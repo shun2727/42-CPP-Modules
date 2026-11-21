@@ -6,11 +6,11 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 17:05:09 by syee              #+#    #+#             */
-/*   Updated: 2026/11/06 19:46:32 by syee             ###   ########.fr       */
+/*   Updated: 2026/11/18 19:37:40 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef DOG.HPP
+#ifndef DOG_HPP
 #define DOG_HPP
 
 #include "Animal.hpp"
@@ -24,7 +24,7 @@ class Dog : public Animal
 		Dog& operator=(Dog& other);
 		Dog(const Dog& other);
 		
-		void makeSound() override;
+		void makeSound() const override;
 };
 
 #endif
