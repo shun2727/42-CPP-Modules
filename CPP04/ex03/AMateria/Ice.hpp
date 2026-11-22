@@ -17,9 +17,6 @@
 
 class Ice : public AMateria
 {
-	private : 
-		std::string type_;
-		
 	public :
 		//Orthodox Canonical form
 		Ice();
@@ -27,7 +24,6 @@ class Ice : public AMateria
 		Ice(Ice const &other);
 		Ice& operator=(Ice const &other);
 		
-		std::string const & getType() const;
 		AMateria* clone() const;
 		void use(ICharacter& target);
 	

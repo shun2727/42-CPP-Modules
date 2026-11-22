@@ -18,9 +18,6 @@
 
 class Cure : public AMateria
 {
-	private : 
-		std::string type_;
-		
 	public :
 		//Orthodox Canonical form
 		Cure();
@@ -28,7 +25,6 @@ class Cure : public AMateria
 		Cure(Cure const &other);
 		Cure& operator=(Cure const &other);
 		
-		std::string const & getType() const;
 		AMateria* clone() const;
 		void use(ICharacter& target);
 };

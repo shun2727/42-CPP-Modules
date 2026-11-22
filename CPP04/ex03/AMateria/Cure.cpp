@@ -12,12 +12,12 @@
 
 #include "Cure.hpp"
 
-Cure::Cure() : type_("cure")
+Cure::Cure() : AMateria("cure")
 {
 	// std::cout << "Cure constructor called" << std::endl;
 }
 
-Cure::Cure(Cure const &other) : AMateria(other), type_(other.type_)
+Cure::Cure(Cure const &other) : AMateria(other)
 {
 }
 
@@ -25,7 +25,7 @@ Cure& Cure::operator=(Cure const &other)
 {
 	if (this != &other)
 	{
-		this->type_ = other.type_;
+		AMateria::operator=(other);
 	}
 	return (*this);
 }
@@ -49,7 +49,3 @@ void Cure::use(ICharacter& target)
 	std::cout << "Cure \"* heals " << target.getName() << "'s wounds *\"" << std::endl;
 }
 
-std::string const & Cure::getType() const
-{
-	return(this->type_);
-}

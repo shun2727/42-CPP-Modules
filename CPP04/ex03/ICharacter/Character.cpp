@@ -116,5 +116,7 @@ void Character::use(int idx, ICharacter& target)
 		std::cout << "Invalid index" << std::endl;
 		return ;
 	}
+	if (materias_arr_[idx] == NULL)
+		return ;
 	materias_arr_[idx]->use(target);
 }

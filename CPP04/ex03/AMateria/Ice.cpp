@@ -12,13 +12,12 @@
 
 #include "Ice.hpp"
 
-Ice::Ice() : type_("ice")
+Ice::Ice() : AMateria("ice")
 {
 	// std::cout << "Ice constructor called" << std::endl;
 }
 
-Ice::Ice(Ice const &other)
-    : AMateria(other), type_(other.type_)
+Ice::Ice(Ice const &other) : AMateria(other)
 {
 	
 }
@@ -27,7 +26,7 @@ Ice& Ice::operator=(Ice const &other)
 {
 	if (this != &other)
 	{
-		this->type_ = other.type_;
+		AMateria::operator=(other);
 	}
 	return (*this);
 }
@@ -47,7 +46,3 @@ void Ice::use(ICharacter& target)
 	std::cout << "Ice: * shoots an ice bolt at " << target.getName() << " *\"" << std::endl;
 }
 
-std::string const & Ice::getType() const
-{
-	return(this->type_);
-}
