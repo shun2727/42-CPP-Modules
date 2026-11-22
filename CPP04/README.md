@@ -150,7 +150,7 @@ Animal *a = new Dog();
 - IMateriaSource, an interface (a pure absract class) [but it has to include AMateria so it can call it]
 - MateriaSource, a concrete class that implements the interfce of IMateriaSource. Inherits IMateriaSource
 
-In the sample code :
+In the sample code (main):
 - it creates `MateriaSource` object, which `learnsMateria` () 
 - then it reates a `Character` object called me , me can `equip`() , `unequip`() and `use` the AMateria stored in my array of AMateria
 - me will use `AMateria` an abstract function to use `createMateria` defined in `MateriaSource` class (if an `AMateria` object is able to call a function from `MateriaSource` , then `AMateria` should inherit `MateriaSource` ?)
@@ -158,4 +158,8 @@ In the sample code :
 - me uses `use` to call the `Materia` stored in my array on bob. (It is stored when i used `equip`)
 - it then deletes the rest
 
-
+### Errors i encountered
+- Circular dependency : https://intellipaat.com/blog/how-to-resolve-build-errors-due-to-circular-dependency-amongst-classes-in-cpp/
+- Mistake :  using getType() for subclasses even though the base class did not declare it virtual due to subject requirments, and i went ahead and created the subclasses's own implementation of getType(), but the objects are stored as a base class AMateria, therefore when getType() is called and the base class's type is not initilized by default, it causes a segfault when it returns NULL when the type is not found, because use() just calls the function stored in it and doesnt check for NULL. Plus if it was virutal and the getType for the subclasses were declared then this would use the getType() of the subclasses.
+	- Solution : use the base class to store the variables instead of creating a duplicate one in the subclasses (idk why i did this extra step but this just reduces redundancy). Then , add a NULL check at the use() funciton in case the returned value was NULL (this precented the sefault). 
+- "What about class slicing" : class slicing only occurs if the object is copied to object (sub to baseclass), whereas here its by pointer therefore the memory size does not change and the values are all preserved. 
