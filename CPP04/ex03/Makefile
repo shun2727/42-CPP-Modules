@@ -1,21 +1,27 @@
-CFLAGS = -Wall -Wextra -Werror -std=c++98
-CC = c++
+CXX = c++
+CXXFLAGS = -Wall -Wextra -Werror -std=c++98
+CPPFLAGS = -I./AMateria -I./ICharacter -I./IMaterialSource
 
 NAME = interface
-SRC = main.cpp AMateria.cpp Character.cpp Cure.cpp ICharacter.cpp IMateriaSource.cpp 
+SRC = main.cpp \
+	AMateria/AMateria.cpp \
+	AMateria/Ice.cpp \
+	AMateria/Cure.cpp \
+	ICharacter/Character.cpp \
+	IMaterialSource/MateriaSource.cpp
 OBJ = $(SRC:.cpp=.o)
 
+all: $(NAME)
+
 $(NAME): $(OBJ)
-	$(CC) $(CFLAGS) $(OBJ) -o $@
-
-all : $(NAME)
-
-fclean: clean
-	rm -f $(NAME)
+	$(CXX) $(CXXFLAGS) $(OBJ) -o $@
 
 clean:
 	rm -f $(OBJ)
 
+fclean: clean
+	rm -f $(NAME)
+
 re: fclean all
 
-.PHONY : clean fclean re all
+.PHONY: all clean fclean re

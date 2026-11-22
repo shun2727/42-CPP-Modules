@@ -127,12 +127,19 @@ Animal *a = new Dog();
 
 ### using A and I in the start of the class name 
 #### A is abstract
+- https://en.cppreference.com/cpp/language/abstract_class
+	- rules : 
+		- "Defines an abstract type which cannot be instantiated, but can be used as a base class. "
 - abstract classes are borderline intefaces in which they still hold data fields and implemented methods
 
 #### I is interface
 - pure abstract classes are called interface
 - no funciton body willl be defined for it. e.g. `virtual void function(void) = 0;`
 
+### Subtype polymorphism
+- https://catonmat.net/cpp-polymorphism
+- Using a derived class through the base class pointer or reference, which is called subtype polymorphism
+- Subtype polymorphism is also known as runtime polymorphism.
 
 ### What de helly does this exercise want
 - AMateria class , an absract class
@@ -143,7 +150,12 @@ Animal *a = new Dog();
 - IMateriaSource, an interface (a pure absract class) [but it has to include AMateria so it can call it]
 - MateriaSource, a concrete class that implements the interfce of IMateriaSource. Inherits IMateriaSource
 
-- Handle the Materias your character leaves on the floor as you like.
-Save the addresses before calling unequip(), or anything else, but
-don’t forget that you have to avoid memory leaks.
+In the sample code :
+- it creates `MateriaSource` object, which `learnsMateria` () 
+- then it reates a `Character` object called me , me can `equip`() , `unequip`() and `use` the AMateria stored in my array of AMateria
+- me will use `AMateria` an abstract function to use `createMateria` defined in `MateriaSource` class (if an `AMateria` object is able to call a function from `MateriaSource` , then `AMateria` should inherit `MateriaSource` ?)
+- then it creates a new `Character` ibject called bob
+- me uses `use` to call the `Materia` stored in my array on bob. (It is stored when i used `equip`)
+- it then deletes the rest
+
 

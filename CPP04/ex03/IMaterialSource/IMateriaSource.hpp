@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 16:27:46 by syee              #+#    #+#             */
-/*   Updated: 2026/11/21 17:02:01 by syee             ###   ########.fr       */
+/*   Updated: 2026/11/22 18:03:15 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,11 @@ class IMateriaSource
 {
 	public:
 		virtual ~IMateriaSource() {}
+		/*
+			in the inteface you can choose to opt out the name of the parameter 
+			but 
+			the implementation must provide its own name
+		*/
 		virtual void learnMateria(AMateria*) = 0;
 		virtual AMateria* createMateria(std::string const & type) = 0;
 };

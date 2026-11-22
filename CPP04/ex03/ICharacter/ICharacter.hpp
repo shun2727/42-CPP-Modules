@@ -6,14 +6,16 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 13:55:49 by syee              #+#    #+#             */
-/*   Updated: 2026/11/21 17:01:18 by syee             ###   ########.fr       */
+/*   Updated: 2026/11/22 19:12:17 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef ICHARACTER_HPP
 #define ICHARACTER_HPP
 
-#include "AMateria.hpp"
+#include <string>
+
+class AMateria;
 
 /*
 	prefixed with I to indicate interface
