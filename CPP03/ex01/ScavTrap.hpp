@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 15:49:51 by syee              #+#    #+#             */
-/*   Updated: 2026/11/06 19:28:32 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/22 21:36:48 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ class ScavTrap : public ClapTrap
 		ScavTrap(std::string name);
 		void guardGate(void);
 		void attack(const std::string& target);
-		
 };
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 17:03:39 by syee              #+#    #+#             */
-/*   Updated: 2026/11/18 19:37:14 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/22 22:13:01 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ class Animal
 	protected : //so child classes can access them 
 		std::string type;
 		
-		
 	public : //orthodox canonical form
 		Animal();
 		~Animal();
@@ -29,7 +28,6 @@ class Animal
 		
 		std::string getType() const;
 		virtual void makeSound() const;
-
 };
 
 #endif

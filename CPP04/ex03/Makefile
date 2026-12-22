@@ -16,6 +16,11 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	$(CXX) $(CXXFLAGS) $(OBJ) -o $@
 
+#how do we create the objects (by compiling with -c)
+#create the .o by having it's .cpp counterpart
+%.o: %.cpp
+	$(CC) $(CFLAGS) -c $< -o $@
+	
 clean:
 	rm -f $(OBJ)
 

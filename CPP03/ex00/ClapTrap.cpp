@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 15:49:06 by syee              #+#    #+#             */
-/*   Updated: 2026/11/06 14:55:03 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/22 21:34:43 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,10 @@
 can easily see that they have been called.
 */
 ClapTrap::ClapTrap() : 
+m_name("blank"),
 m_hit_points(10), 
 m_energy_points(10), 
-m_attack_damage(10), 
-m_name("blank")
+m_attack_damage(0)
 {
 	std::cout << "Default constructor called \n";
 }
@@ -27,10 +27,10 @@ m_name("blank")
 	Overloaded constructor
 */
 ClapTrap::ClapTrap(std::string name) : 
+m_name(name),
 m_hit_points(10), 
 m_energy_points(10), 
-m_attack_damage(0), 
-m_name(name)
+m_attack_damage(0)
 {
 	std::cout << "Parameterized constructor called \n";
 }
@@ -40,10 +40,10 @@ ClapTrap::~ClapTrap()
 }
 
 ClapTrap::ClapTrap(const ClapTrap& other) :
+m_name(other.m_name),
 m_hit_points(other.m_hit_points), 
 m_energy_points(other.m_energy_points), 
-m_attack_damage(other.m_attack_damage), 
-m_name(other.m_name)
+m_attack_damage(other.m_attack_damage)
 {
 	std::cout << "Copy constructor called \n";
 }
@@ -93,7 +93,7 @@ void ClapTrap::attack(const std::string& target)
 
 void ClapTrap::takeDamage(unsigned int amount)
 {
-	if (amount > m_hit_points)
+	if (amount > (unsigned) m_hit_points)
 		m_hit_points = 0;
 	else	
 		m_hit_points -= amount;
@@ -103,7 +103,12 @@ void ClapTrap::takeDamage(unsigned int amount)
 
 void ClapTrap::beRepaired(unsigned int amount)
 {
-	if (m_energy_points < 0 || m_energy_points < amount )
+	if (m_hit_points <= 0)
+	{
+		std::cout << m_name << " is down and cannot be repaired \n";
+		return;
+	}
+	if (m_energy_points <= 0 || (unsigned) m_energy_points < amount )
 	{
 		std::cout << m_name << " does not have enough energy points and cannot be repaired \n";	
 		return;

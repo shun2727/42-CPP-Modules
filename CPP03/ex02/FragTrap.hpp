@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 15:14:24 by syee              #+#    #+#             */
-/*   Updated: 2026/11/06 19:30:54 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/22 14:47:05 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,6 @@ class FragTrap : public ClapTrap
 		FragTrap(std::string name);
 		void highFivesGuys(void);
 		void attack(const std::string& target);
-		
-		
 };
 
 #endif

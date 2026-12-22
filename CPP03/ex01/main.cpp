@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 15:49:34 by syee              #+#    #+#             */
-/*   Updated: 2026/11/06 15:03:58 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/22 14:44:22 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int main()
 		a = *bingus;
 		delete bingus;
 	}
-	std::cout << "\nTesting ScavTRap moves:" << std::endl;
+	std::cout << "\nTesting ScavTrap moves:" << std::endl;
 	{
 		ScavTrap john = ScavTrap("john");
 

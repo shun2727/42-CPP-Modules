@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 17:05:09 by syee              #+#    #+#             */
-/*   Updated: 2026/11/18 19:37:40 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/22 21:49:54 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ class Dog : public Animal
 		Dog& operator=(Dog& other);
 		Dog(const Dog& other);
 		
-		void makeSound() const override;
+		void makeSound() const ;
 };
 
 #endif
