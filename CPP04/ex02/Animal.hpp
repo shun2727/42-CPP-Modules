@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 17:03:39 by syee              #+#    #+#             */
-/*   Updated: 2026/11/20 12:52:03 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/24 17:42:26 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,9 @@ class Animal
 		Animal(const Animal& other);
 		
 		
-		public : //orthodox canonical form
-			std::string getType() const;
-			virtual void makeSound() const = 0;
+	public :
+		std::string getType() const;
+		virtual void makeSound() = 0;
 };
 
 #endif

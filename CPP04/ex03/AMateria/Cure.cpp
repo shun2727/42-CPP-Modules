@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 19:16:53 by syee              #+#    #+#             */
-/*   Updated: 2026/11/22 18:13:19 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/24 18:15:44 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,6 @@ AMateria* Cure::clone() const
 
 void Cure::use(ICharacter& target)
 {
-	std::cout << "Cure \"* heals " << target.getName() << "'s wounds *\"" << std::endl;
+	std::cout << "Cure: \"* heals " << target.getName() << "'s wounds *\"" << std::endl;
 }
 

@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 19:16:56 by syee              #+#    #+#             */
-/*   Updated: 2026/11/22 19:15:43 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/24 18:15:50 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,6 @@ AMateria* Ice::clone() const
 
 void Ice::use(ICharacter& target)
 {
-	std::cout << "Ice: * shoots an ice bolt at " << target.getName() << " *\"" << std::endl;
+	std::cout << "Ice: \"* shoots an ice bolt at " << target.getName() << " *\"" << std::endl;
 }
 

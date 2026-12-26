@@ -35,14 +35,19 @@ Character& Character::operator=(Character const &other)
 {
 	if (this != &other)
 	{
+		AMateria *copies[4];
+		for (int i = 0; i < 4; ++i)
+			copies[i] = NULL;
+		for (int i = 0; i < 4; ++i)
+		{
+			if (other.materias_arr_[i])
+				copies[i] = other.materias_arr_[i]->clone();
+		}
+		for (int i = 0; i < 4; ++i)
+			delete materias_arr_[i];
 		name_ = other.name_;
 		for (int i = 0; i < 4; ++i)
-    	{
-    	    if (other.materias_arr_[i])
-    	        materias_arr_[i] = other.materias_arr_[i]->clone();
-    	    else
-    	        materias_arr_[i] = NULL;
-    	}
+			materias_arr_[i] = copies[i];
 	}
 	return (*this);
 }

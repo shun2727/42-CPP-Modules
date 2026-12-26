@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 17:05:04 by syee              #+#    #+#             */
-/*   Updated: 2026/12/22 21:49:54 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/24 17:42:44 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ class Cat : public Animal
 		
 		std::string getAnimalIdea(int index);
 		void setAnimalIdea(int index, std::string str);
-		void makeSound() const ;
+		void makeSound() ;
 };
 
 #endif

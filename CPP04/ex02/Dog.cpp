@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 17:05:02 by syee              #+#    #+#             */
-/*   Updated: 2026/11/20 05:27:25 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/24 17:54:12 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,9 +36,10 @@ Dog& Dog::operator=(Dog& other)
 Dog::Dog(const Dog& other)
 {
 	this->brain_dog_ = new Brain(*other.brain_dog_);
+	this->type = other.type;
 }
 
-void Dog::makeSound() const
+void Dog::makeSound()
 {
 	std::cout << "Woof arf arf" << std::endl;
 }

@@ -19,7 +19,7 @@ $(NAME): $(OBJ)
 #how do we create the objects (by compiling with -c)
 #create the .o by having it's .cpp counterpart
 %.o: %.cpp
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@
 	
 clean:
 	rm -f $(OBJ)

@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 17:03:39 by syee              #+#    #+#             */
-/*   Updated: 2026/12/22 22:13:01 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/23 14:13:29 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ class Animal
 		
 	public : //orthodox canonical form
 		Animal();
-		~Animal();
+		virtual ~Animal();
 		Animal& operator=(Animal& other);
 		Animal(const Animal& other);
 		

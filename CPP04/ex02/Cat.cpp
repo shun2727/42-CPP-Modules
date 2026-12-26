@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 17:05:02 by syee              #+#    #+#             */
-/*   Updated: 2026/11/20 05:32:15 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/24 17:42:50 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ Cat::Cat(const Cat& other)
 	this->type = other.type;
 }
 
-void Cat::makeSound() const
+void Cat::makeSound()
 {
 	std::cout << "Meow mew mew" << std::endl;
 }
