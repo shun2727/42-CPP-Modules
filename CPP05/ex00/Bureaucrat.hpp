@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 17:53:08 by syee              #+#    #+#             */
-/*   Updated: 2026/12/27 21:20:14 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/28 23:35:28 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,11 @@
 #include <exception>
 #include <cstring>
 
-class Bureaucrat : public std::exception {
+class Bureaucrat {
 
 	private :
 		const std::string m_name;
-		char *m_err_msg;
-		int m_grade;
+		unsigned int m_grade;
 	
 	public :
 		/* OCF */
@@ -33,25 +32,41 @@ class Bureaucrat : public std::exception {
 		Bureaucrat& operator=(const Bureaucrat& other);
 		
 		/* Overloaded Constructor*/
-		Bureaucrat(int grade);
-		Bureaucrat(std::string name);
-		Bureaucrat(std::string err_msg);
+		Bureaucrat(std::string name , unsigned int grade);
 		
 		/*Getters (Accersors)*/
-		std::string getName();
-		int getGrade();
+		// Used in overloaded << , will reject non const values
+		std::string getName() const;
+		unsigned int getGrade() const;
 		
 		/* Required functions*/
-		void incGrade(int inc);
-		void decGrade(int dec);
+		void incGrade(unsigned int inc);
+		void decGrade(unsigned int dec);
 		
 		/* Exceptions */
-		Bureaucrat GradeTooHighException(std::string err_msg);
-		Bureaucrat GradeTooLowException(std::string err_msg);
-		const char* what() const throw();
+		class GradeTooHighException : public std::exception{
+			private :
+				std::string m_err_msg;
+				
+			public : 
+				GradeTooHighException(std::string err_msg);
+				~GradeTooHighException() throw();
+				const char* what() const throw(); //the return type is defined by exception
+		};
+		
+		class GradeTooLowException : public std::exception{
+			private :
+				std::string m_err_msg;
+				
+			public : 
+				GradeTooLowException(std::string err_msg);
+				~GradeTooLowException() throw();
+				const char * what() const throw();
+		};
+	
 };
 
 /* returns an on ostream object */
-std::ostream& operator<<(const Bureaucrat& other, std::ostream os);
+std::ostream& operator<<(std::ostream &os, const Bureaucrat& other);
 
 #endif

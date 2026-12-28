@@ -1,8 +1,8 @@
 CFLAGS = -Wall -Wextra -Werror -std=c++98
 CC = c++ 
 
-NAME =  
-SRC = 
+NAME = Bureaucrat
+SRC = Bureaucrat.cpp main.cpp
 OBJ = $(SRC:.cpp=.o)
 
 $(NAME) : $(OBJ)
