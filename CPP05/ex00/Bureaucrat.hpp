@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 17:53:08 by syee              #+#    #+#             */
-/*   Updated: 2026/12/29 12:53:31 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/29 13:38:35 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ class Bureaucrat {
 		void incGrade(unsigned int inc);
 		void decGrade(unsigned int dec);
 		
-		/* Exceptions */
+		/* Exceptions - kept within class as per subject requirement */
 		class GradeTooHighException : public std::exception{
 			private :
 				std::string m_err_msg;

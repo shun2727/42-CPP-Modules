@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 18:33:04 by syee              #+#    #+#             */
-/*   Updated: 2026/12/29 15:38:59 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/29 15:39:59 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,6 @@ int main(void)
 		//method 2
 		laura.signForm(work);
 		std::cout << work << std::endl;
-
 		
 		// std::cout << "Initializing values for John : " << std::endl;
 		// Bureaucrat john (Bureaucrat("John", 50));

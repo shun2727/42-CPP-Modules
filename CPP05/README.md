@@ -41,3 +41,30 @@
 	```
 	- The `throw()` is an old c++ syntax called dynamic exception specification. 
 	- Here it means "this function promises it will not throw any exceptions". An older version of `noexcept`
+
+4. How should i declare my copy assignment operator if i have a cosnt value ? 
+- source : https://stackoverflow.com/questions/77857017/copy-assignment-operator-on-object-with-const-member
+- It suggest placement new to bypass, but its highly not reccomended. Therefore its ommited from the copy assignment operator. 
+
+5. stack unwinding
+- upon catching an exception it will stack unqind and exit automatically
+
+# ex02 
+1. Creating a file (ofstream)
+- Inside ShrubberyCreationForm: Creates a file <target>_shrubbery in the working directory and writes ASCII trees inside it
+- source : https://www.w3schools.com/cpp/cpp_files.asp
+
+2. Random 50% chance to succeed in something (srand)
+- Informs that <target> has been robotomized successfully 50% of the time. Otherwise, it informs that the robotomy failed.
+- www.geeksforgeeks.org/cpp/rand-and-srand-in-ccpp/
+
+# ex03
+1. Creating an array of function pointers:
+	- Source: https://stackoverflow.com/questions/5093090/whats-the-syntax-for-declaring-an-array-of-function-pointers-without-using-a-se
+	- `Class *(*arr_name[size])(std::string) = {};`
+	- The data type of each array element is a function pointer, not just the return data type (class).
+	- The left side is the function pointer type:
+		- Class * is the return type of the function.
+		- (*arr_name[size]) declares an array of function pointers.
+		- (std::string) specifies the parameter type of the function.
+	- The right side = {} initializes all array elements to null pointers.

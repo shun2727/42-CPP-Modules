@@ -1,7 +1,7 @@
 CFLAGS = -Wall -Wextra -Werror -std=c++98
 CC = c++ 
 
-NAME = Form
+NAME = SignForm
 SRC = Bureaucrat.cpp main.cpp Form.cpp
 OBJ = $(SRC:.cpp=.o)
 
