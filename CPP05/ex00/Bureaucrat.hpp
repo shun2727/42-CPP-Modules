@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 17:53:08 by syee              #+#    #+#             */
-/*   Updated: 2026/12/28 23:35:28 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/29 12:53:31 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ class Bureaucrat {
 		Bureaucrat(std::string name , unsigned int grade);
 		
 		/*Getters (Accersors)*/
-		// Used in overloaded << , will reject non const values
+		//cosnt specified to be used in overloaded << , will reject non const values
 		std::string getName() const;
 		unsigned int getGrade() const;
 		
@@ -50,7 +50,7 @@ class Bureaucrat {
 				
 			public : 
 				GradeTooHighException(std::string err_msg);
-				~GradeTooHighException() throw();
+				~GradeTooHighException() throw(); //destructors are not allowed to throw exceptions based on its virtual blueprint
 				const char* what() const throw(); //the return type is defined by exception
 		};
 		

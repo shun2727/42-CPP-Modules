@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 18:15:35 by syee              #+#    #+#             */
-/*   Updated: 2026/12/28 23:35:41 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/29 12:51:14 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,18 +23,15 @@ m_grade(1)
 
 Bureaucrat::~Bureaucrat()
 {
-	//std::cout << "Bureaucrat destructor called " << std::endl;
+	std::cout << m_name << " : Bureaucrat destructor called " << std::endl;
 }
 
-
-/*
-	new char[size] to allocate raw space for a C-style character array
-*/
 
 Bureaucrat::Bureaucrat(const Bureaucrat& other) :  
 m_name(other.m_name),
 m_grade(other.m_grade)
 {
+	std::cout << "Bureaucrat copy assignment called " << std::endl;
 }
 
 /*
@@ -44,6 +41,8 @@ m_grade(other.m_grade)
 */
 Bureaucrat& Bureaucrat::operator=(const Bureaucrat& other)
 {
+	
+	std::cout << "Bureaucrat copy assignment operator called " << std::endl;
 	if (this != &other)
 	{
 		m_grade = other.m_grade;
@@ -60,9 +59,9 @@ Bureaucrat& Bureaucrat::operator=(const Bureaucrat& other)
 Bureaucrat::Bureaucrat(std::string name, unsigned int grade) : m_name(name)
 {
 	if (grade < 1)
-		throw (Bureaucrat::GradeTooHighException("Entered grade is too high"));
+		throw (Bureaucrat::GradeTooHighException("GradeTooHighException : Entered grade is too high"));
 	else if (grade > 150)
-		throw (Bureaucrat::GradeTooLowException("Entered grade is too low"));
+		throw (Bureaucrat::GradeTooLowException("GradeTooLowException : Entered grade is too low"));
 	else 
 		m_grade = grade;
 }
@@ -81,8 +80,8 @@ unsigned int Bureaucrat::getGrade() const
 /* Required functions (exception handling should be required here) */
 void Bureaucrat::incGrade(unsigned int inc)
 {
-	if (inc > m_grade || inc < 0 )
-		throw (Bureaucrat::GradeTooHighException("Resulted value is too high or invalid."));
+	if (inc >= m_grade || inc < 0 )
+		throw (Bureaucrat::GradeTooHighException("GradeTooHighException : Resulted value is too high or invalid."));
 	else 
 		m_grade = m_grade - inc;
 	
@@ -90,7 +89,7 @@ void Bureaucrat::incGrade(unsigned int inc)
 void Bureaucrat::decGrade(unsigned int dec)
 {
 	if (dec + m_grade > 150  || dec < 0 )
-		throw (Bureaucrat::GradeTooLowException("Resulted value is too low or invalid."));
+		throw (Bureaucrat::GradeTooLowException("GradeTooLowException : Resulted value is too low or invalid."));
 	else 
 		m_grade = m_grade + dec;
 }
