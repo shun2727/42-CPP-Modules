@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 21:02:40 by syee              #+#    #+#             */
-/*   Updated: 2026/12/29 22:37:50 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/30 16:48:39 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,9 @@ Intern::Intern()
 	m_form_arr[1] = createRobotomyRequest;
 	m_form_arr[2] = createShrubberyCreation;
 	
-	m_form_name[0] = "PresidentialPardonForm";
-	m_form_name[1] = "RobotomyRequestForm";
-	m_form_name[0] = "ShrubberyCreationForm";
+	m_form_name[0] = "presidential pardon";
+	m_form_name[1] = "robotomy request";
+	m_form_name[2] = "shrubbery creation";
 }
 
 Intern::~Intern()
@@ -59,7 +59,6 @@ AForm* Intern::createShrubberyCreation(std::string &target)
 
 AForm *Intern::makeForm(std::string form_name, std::string target)
 {	
-
 	for (int i = 0 ; i < 3 ; i ++)
 	{
 		if (m_form_name[i] == form_name)

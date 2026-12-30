@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 20:54:24 by syee              #+#    #+#             */
-/*   Updated: 2026/12/29 22:33:34 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/30 16:36:51 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 #define INTERN_HPP
 
 #include "AForm.hpp"
-#include <exception>
 
 class Intern {
 
