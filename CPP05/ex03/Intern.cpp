@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 21:02:40 by syee              #+#    #+#             */
-/*   Updated: 2026/12/30 16:48:39 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/30 16:56:29 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,10 @@ AForm *Intern::makeForm(std::string form_name, std::string target)
 	for (int i = 0 ; i < 3 ; i ++)
 	{
 		if (m_form_name[i] == form_name)
+		{
+			std::cout << "Intern creates " << form_name << " form" << std::endl;
 			return(m_form_arr[i](target));
+		}
 	}
 	std::cerr << "Form name " << form_name << " not found" << std::endl;
 	return(NULL);

@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 18:33:04 by syee              #+#    #+#             */
-/*   Updated: 2026/12/30 16:47:58 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/30 16:57:24 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,7 @@ int main(void)
 		std::cerr << e.what() << std::endl;
 	}
 
+	std::cout << "\nTesting with wrong spelling (or anything that does not match exactly : " << std::endl;
 	rrf = someRandomIntern.makeForm("Robotomy Request", "Dirt");	
 	
 	return (0);
