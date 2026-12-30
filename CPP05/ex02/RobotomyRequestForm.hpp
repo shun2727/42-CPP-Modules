@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 17:27:01 by syee              #+#    #+#             */
-/*   Updated: 2026/12/29 20:40:04 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/30 15:25:34 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ class RobotomyRequestForm : public AForm {
 		RobotomyRequestForm& operator=(const RobotomyRequestForm &other);
 
 		/*Parameterized constructors*/
-		RobotomyRequestForm(std::string &target);
+		RobotomyRequestForm(std::string target);
 		void execute(Bureaucrat const &executor) const;
 };
 

@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 17:27:07 by syee              #+#    #+#             */
-/*   Updated: 2026/12/29 20:40:15 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/30 15:17:36 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ class PresidentialPardonForm : public AForm {
 		PresidentialPardonForm& operator=(const PresidentialPardonForm &other);
 
 		/*Parameterized constructors*/
-		PresidentialPardonForm(std::string &target);
+		PresidentialPardonForm(std::string target);
 		void execute(Bureaucrat const &executor) const;
 };
 

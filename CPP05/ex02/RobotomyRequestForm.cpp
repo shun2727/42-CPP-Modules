@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 17:27:04 by syee              #+#    #+#             */
-/*   Updated: 2026/12/29 20:40:10 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/30 15:25:49 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ RobotomyRequestForm& RobotomyRequestForm::operator=(const RobotomyRequestForm &o
 	return (*this);
 }
 
-RobotomyRequestForm::RobotomyRequestForm(std::string &target)
+RobotomyRequestForm::RobotomyRequestForm(std::string target)
 : AForm("RobotomyRequestForm", 72, 45), m_target(target)
 {
 }

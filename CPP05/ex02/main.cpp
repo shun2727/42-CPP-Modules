@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 18:33:04 by syee              #+#    #+#             */
-/*   Updated: 2026/12/29 19:15:06 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/30 15:36:26 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,51 +20,43 @@ int main(void)
 {
 	Bureaucrat lowGrade("LowGrade", 150);
 	Bureaucrat highGrade("HighGrade", 1);
-	std::string shrubTarget("garden");
-	std::string robotTarget("Marvin");
-	std::string pardonTarget("Arthur Dent");
-
-	ShrubberyCreationForm shrubbery(shrubTarget);
-	RobotomyRequestForm robotomy(robotTarget);
-	PresidentialPardonForm pardon(pardonTarget);
-
-	std::cout << "--- Low grade execution attempts ---" << std::endl;
+	
 	try
 	{
-		shrubbery.execute(lowGrade);
+		std::cout << "\nTesting with PresidentialPardonForm ; " << std::endl;
+		PresidentialPardonForm Obama(PresidentialPardonForm("Obama"));
+		lowGrade.executeForm(Obama);
+		highGrade.executeForm(Obama);
+		
 	}
 	catch (AForm::GradeTooLowException &e)
 	{
 		std::cerr << e.what() << std::endl;
 	}
-	try
-	{
-		robotomy.execute(lowGrade);
-	}
-	catch (AForm::GradeTooLowException &e)
-	{
-		std::cerr << e.what() << std::endl;
-	}
-	try
-	{
-		pardon.execute(lowGrade);
-	}
-	catch (AForm::GradeTooLowException &e)
-	{
-		std::cerr << e.what() << std::endl;
-	}
+	
 
-	std::cout << "--- High grade execution attempts ---" << std::endl;
 	try
 	{
-		shrubbery.execute(highGrade);
-		robotomy.execute(highGrade);
-		pardon.execute(highGrade);
+		std::cout << "\nTesting with RobotomyRequestForm : " << std::endl;
+		RobotomyRequestForm John(RobotomyRequestForm("John"));
+		lowGrade.executeForm(John);
+		highGrade.executeForm(John);
 	}
 	catch (AForm::GradeTooLowException &e)
 	{
 		std::cerr << e.what() << std::endl;
 	}
-
+	
+	try
+	{
+		std::cout << "\nTesting with ShrubberyCreationForm : " << std::endl;
+		ShrubberyCreationForm Dirt(ShrubberyCreationForm("Dirt"));
+		lowGrade.executeForm(Dirt);
+		highGrade.executeForm(Dirt);
+	}
+	catch (AForm::GradeTooLowException &e)
+	{
+		std::cerr << e.what() << std::endl;
+	}
 	return (0);
 }

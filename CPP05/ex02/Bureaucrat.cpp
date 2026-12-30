@@ -6,7 +6,7 @@
 /*   By: syee <syee@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 18:15:35 by syee              #+#    #+#             */
-/*   Updated: 2026/12/29 20:35:37 by syee             ###   ########.fr       */
+/*   Updated: 2026/12/30 15:29:43 by syee             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,7 @@ unsigned int Bureaucrat::getGrade() const
 /* Required functions (exception handling should be required here) */
 void Bureaucrat::incGrade(unsigned int inc)
 {
-	if (inc >= m_grade || inc < 0 )
+	if (inc >= m_grade)
 		throw (Bureaucrat::GradeTooHighException("GradeTooHighException : Resulted value is too high or invalid."));
 	else 
 		m_grade = m_grade - inc;
@@ -89,7 +89,7 @@ void Bureaucrat::incGrade(unsigned int inc)
 }
 void Bureaucrat::decGrade(unsigned int dec)
 {
-	if (dec + m_grade > 150  || dec < 0 )
+	if (dec + m_grade > 150)
 		throw (Bureaucrat::GradeTooLowException("GradeTooLowException : Resulted value is too low or invalid."));
 	else 
 		m_grade = m_grade + dec;
